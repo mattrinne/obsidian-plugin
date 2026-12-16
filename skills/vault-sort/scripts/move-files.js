@@ -126,7 +126,7 @@ function newTarget(link, source, target) {
 }
 
 for (const { from, to, description } of plan) {
-  let updatedLinks = 0;
+  const updated = [];
   removeEntry(posix.dirname(from), posix.basename(from));
 
   for (const source of files.filter(canHoldLinks)) {
@@ -141,7 +141,7 @@ for (const { from, to, description } of plan) {
     });
     if (result !== text) {
       write(source, result);
-      updatedLinks++;
+      updated.push(newSource);
     }
   }
 
@@ -149,7 +149,7 @@ for (const { from, to, description } of plan) {
   files = files.map((file) => (file === from ? to : file));
   addEntry(posix.dirname(to), posix.basename(to), description);
 
-  console.log(`moved ${from} to ${to}, links updated in ${updatedLinks} file(s)`);
+  console.log(`moved ${from} to ${to}, links updated in ${updated.join("; ") || "no files"}`);
   const nameKey = (file) => posix.basename(file).normalize("NFC").toLowerCase();
   const sameName = files.filter((file) => file !== to && nameKey(file) === nameKey(to));
   if (sameName.length) {

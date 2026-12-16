@@ -83,14 +83,18 @@ node "<skill>/scripts/check-directories.js" "<vault>"
 
 Fix what it reports for the folders you worked in. Files still waiting in a staging folder need no entry. If it reports problems elsewhere in the vault, mention them without fixing them.
 
-## 5. Report and ask about the unclear files
+## 5. Sync with GitHub
 
-Give the user a table of the files moved, with their old and new locations, and note any that were renamed. Say that nothing has been committed. If every file was clear, the work is done.
+If the vault is a git repository, follow the `vault-sync` skill now, without asking. Pass it the old and new path of each moved file, the files whose links were updated, and every `DIRECTORY.md` and `.gitkeep` you changed. Skip this if the user said not to commit or push.
+
+## 6. Report and ask about the unclear files
+
+Give the user a table of the files moved, with their old and new locations, and note any that were renamed. Include the link to the pull request from the sync. If every file was clear, the work is done.
 
 Otherwise, show the unclear files in a second table: the file, what it holds, your suggested destination and why it is unclear. Mark any folder that would be new. For a drawing with no text and no links, ask the user to open it and say what it shows. Ask where the files should go, then stop and wait.
 
-## 6. File the rest after the user answers
+## 7. File the rest after the user answers
 
-Create each agreed folder with a `DIRECTORY.md` in the format described in the vault's `AGENTS.md`, and add it to the parent's `DIRECTORY.md`. Move the files as in step 3, then run the check in step 4 again. Files the user is undecided about stay where they are.
+Create each agreed folder with a `DIRECTORY.md` in the format described in the vault's `AGENTS.md`, and add it to the parent's `DIRECTORY.md`. Move the files as in step 3, then run the check in step 4 and the sync in step 5 again. Files the user is undecided about stay where they are.
 
-Report what was moved and created, and what is still waiting. Commit only if the user asks.
+Report what was moved and created, and what is still waiting.

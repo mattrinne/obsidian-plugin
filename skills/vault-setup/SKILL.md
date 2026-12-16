@@ -105,4 +105,4 @@ Tell the user:
 - that files added in Obsidian are not listed in a `DIRECTORY.md` until they ask Claude to index them
 - that nothing has been committed
 
-Commit only if the user asks.
+Then ask whether to commit this setup. If the vault has a GitHub remote, use the `vault-sync` skill for it once the user agrees. Later changes to the vault are synced without asking, as `AGENTS.md` describes.

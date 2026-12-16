@@ -26,6 +26,10 @@ Update directory files in the same change as the files they describe:
 
 The change is complete when every direct child of each affected folder has exactly one entry and every link resolves.
 
+## Syncing with GitHub
+
+After any change to this vault, use the `vault-sync` skill to commit it and merge it into the main branch on GitHub, without asking first. Skip this when the vault has no GitHub remote or the user says not to.
+
 ## Staging folders
 
 A staging folder, such as an inbox, holds files only until they are sorted. It has no `DIRECTORY.md`, and its files are not listed anywhere, because they are about to move. The parent folder lists it by name, marked as staging and without a link:
