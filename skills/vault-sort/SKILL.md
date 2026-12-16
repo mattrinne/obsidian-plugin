@@ -5,19 +5,21 @@ description: Sort unfiled notes, drawings and attachments in an Obsidian vault t
 
 # Obsidian vault sort
 
-New notes collect in an inbox folder, and the Excalidraw plugin saves new drawings in one top-level folder. This skill files both where the vault's `DIRECTORY.md` files say they belong. Files with a clear home are moved straight away. The rest wait for the user's decision.
+A staging folder, such as an inbox, holds files until they are sorted. It has no `DIRECTORY.md`, and its parent lists it as `inbox (staging)`. The folder where the Excalidraw plugin saves new drawings is a staging folder too. This skill files their contents where the vault's `DIRECTORY.md` files say they belong. Files with a clear home are moved straight away, and the rest wait for the user's decision.
 
 In the commands below, `<skill>` is the folder that contains this file and `<vault>` is the root of the vault. The scripts need Node.js.
 
 ## 1. Find the unsorted files
 
-Read the root `DIRECTORY.md` and pick out the folder described as holding unsorted notes. It is often called `inbox`. If the root has no `DIRECTORY.md`, stop and tell the user that the vault needs directory files first, which the `vault-setup` skill can add.
+If the root has no `DIRECTORY.md`, stop and tell the user that the vault needs directory files first, which the `vault-setup` skill can add.
 
 ```bash
-node "<skill>/scripts/list-unsorted.js" "<vault>" "<inbox folder>"
+node "<skill>/scripts/list-unsorted.js" "<vault>"
 ```
 
-Leave out the inbox folder if the vault has none, or if the user asked only about drawings. The script always includes the Excalidraw folder when it exists. It leaves out the plugin's own files, such as scripts, libraries and templates, which must stay where the plugin expects them.
+The script lists the files in every staging folder named in the root `DIRECTORY.md` and in the Excalidraw folder. It leaves out the plugin's own files, such as scripts, libraries and templates, which must stay where the plugin expects them.
+
+Add folder names after `<vault>` to list only those folders. Do this if the user asked about one of them, or if the root describes a folder as holding unsorted notes without marking it as staging.
 
 For each file, the script prints its kind, the files that link to it and the text inside a drawing. If nothing is waiting, say so and stop.
 
@@ -39,7 +41,7 @@ A destination is clear when one existing folder covers the file and no other fit
 - it is a drawing with no text and no links
 - the script marked it `RECENTLY EDITED`, because the user may still have it open
 
-Keep file names, except for automatic ones such as `Untitled.md` or `Drawing 2026-01-31 10.15.00.excalidraw.md`. Give those a name that states the subject, and keep the full ending, including `.excalidraw.md`.
+Keep file names, except for automatic ones such as `Untitled.md`, `Pasted image 20260131101500.png` or `Drawing 2026-01-31 10.15.00.excalidraw.md`. Give those a name that states the subject, and keep the full ending, including `.excalidraw.md`.
 
 This step is complete when every listed file is marked clear, with a destination, or unclear, with a reason.
 
@@ -67,18 +69,19 @@ The script checks the whole plan before moving anything. It then moves each file
 
 ## 4. Bring the directory files up to date
 
-If the Excalidraw folder exists without a `DIRECTORY.md`, create one in the format described in the vault's `AGENTS.md`. Its "What belongs here" section should say:
+If the Excalidraw folder exists but the root `DIRECTORY.md` does not list it, add this row, using the folder's own name:
 
-- New drawings are saved here by the Excalidraw plugin and stay only until they are sorted.
-- The plugin also keeps its own files here. They are left out of this directory, and the plugin's folders have no `DIRECTORY.md`, because the plugin treats every Markdown file in its script folder as a script.
+```markdown
+| Excalidraw (staging) | New drawings from the Excalidraw plugin, waiting to be sorted, and the plugin's own files. |
+```
 
-Add the folder to the root `DIRECTORY.md` if it is missing. Then check the vault:
+If a staging folder is now empty, make sure it holds a `.gitkeep` file, because git does not keep empty folders. Then check the vault:
 
 ```bash
 node "<skill>/scripts/check-directories.js" "<vault>"
 ```
 
-Fix what it reports for the folders you worked in, and add entries for files still waiting there. If it reports problems elsewhere in the vault, mention them without fixing them.
+Fix what it reports for the folders you worked in. Files still waiting in a staging folder need no entry. If it reports problems elsewhere in the vault, mention them without fixing them.
 
 ## 5. Report and ask about the unclear files
 

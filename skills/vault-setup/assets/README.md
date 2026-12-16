@@ -6,7 +6,9 @@ This repository is an [Obsidian](https://obsidian.md) vault. Open the repository
 
 ## Vault directory files
 
-Every folder contains a `DIRECTORY.md`. It says what belongs in the folder and lists each file and folder directly inside it, with a description of each. Each folder entry links to that folder's own `DIRECTORY.md`, so any note can be reached from the root by following links.
+Every folder contains a `DIRECTORY.md`. It says what belongs in the folder and lists each file and folder directly inside it, with a description of each. Each folder entry links to that folder's own `DIRECTORY.md`, so any filed note can be reached from the root by following links.
+
+Staging folders are the exception. They hold files waiting to be sorted, so they have no `DIRECTORY.md`, and the root directory marks them as "(staging)". The Excalidraw plugin saves new drawings in one of them.
 
 Start at the [root directory](DIRECTORY.md).
 

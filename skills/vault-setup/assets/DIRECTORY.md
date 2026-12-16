@@ -6,7 +6,7 @@ The root holds the top-level folders and the files that describe the repository 
 
 ## Folders
 
-None yet.
+{{FOLDERS}}
 
 ## Files
 

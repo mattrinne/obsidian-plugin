@@ -35,6 +35,15 @@ function decode(target) {
 const encode = (target) =>
   target.replace(/[% ()<>#?]/g, (character) => "%" + character.charCodeAt(0).toString(16).toUpperCase());
 
+// Keeps the files that isMatch(name, normalize) accepts. Obsidian ignores case in
+// links, so files that differ only in case count when none match exactly.
+function matchFiles(files, isMatch) {
+  const exact = (text) => text.normalize("NFC");
+  const ignoreCase = (text) => exact(text).toLowerCase();
+  const found = files.filter((file) => isMatch(exact(file), exact));
+  return found.length ? found : files.filter((file) => isMatch(ignoreCase(file), ignoreCase));
+}
+
 // Returns { file, style } for a link target, or null when nothing matches.
 // Styles: relative (to the source file), vault (path from the root), partial
 // (the end of a path) and name (the file name alone).
@@ -42,10 +51,10 @@ function resolve(target, source, files, { relativeFirst }) {
   const wanted = target.trim().normalize("NFC");
   if (!wanted) return null;
   const find = (candidate) =>
-    files.find((file) => {
-      const name = file.normalize("NFC");
-      return name === candidate || name === `${candidate}.md`;
-    });
+    matchFiles(files, (name, normalize) => {
+      const wantedName = normalize(candidate);
+      return name === wantedName || name === `${wantedName}.md`;
+    })[0];
 
   const relative = find(posix.normalize(posix.join(posix.dirname(source), wanted)));
   const isExplicit = /^\.\.?\//.test(wanted);
@@ -58,12 +67,10 @@ function resolve(target, source, files, { relativeFirst }) {
     if (exact) return { file: exact, style: "vault" };
   }
   // Obsidian accepts the end of a path and prefers the file nearest the root.
-  const matches = files
-    .filter((file) => {
-      const name = `/${file.normalize("NFC")}`;
-      return name.endsWith(`/${fromRoot}`) || name.endsWith(`/${fromRoot}.md`);
-    })
-    .sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b));
+  const matches = matchFiles(files, (name, normalize) => {
+    const ending = `/${normalize(fromRoot)}`;
+    return `/${name}`.endsWith(ending) || `/${name}`.endsWith(`${ending}.md`);
+  }).sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b));
   if (!matches.length) return null;
   return { file: matches[0], style: fromRoot.includes("/") ? "partial" : "name" };
 }
@@ -79,7 +86,8 @@ function mapLinks(text, source, files, change) {
       return next === undefined ? whole : before + JSON.stringify(next);
     });
   }
-  const hasExtension = (target, file) => file.normalize("NFC").endsWith(posix.basename(target));
+  const hasExtension = (target, file) =>
+    file.normalize("NFC").toLowerCase().endsWith(posix.basename(target).normalize("NFC").toLowerCase());
   return text
     .replace(MARKDOWN_LINK, (whole, before, raw, after) => {
       if (/^<?([a-z][a-z\d+.-]*:|#)/i.test(raw)) return whole;

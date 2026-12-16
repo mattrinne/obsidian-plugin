@@ -1,8 +1,13 @@
-// Reads where the Excalidraw plugin saves drawings and keeps its own files.
+// Finds the folders that the directory files treat differently.
+//
+// Staging folders hold files until they are sorted. They have no DIRECTORY.md, and
+// their parent lists them without a link: | inbox (staging) | What collects here. |
+//
+// The folder where the Excalidraw plugin saves drawings is a staging folder too.
 //
 // The plugin treats every Markdown file in its script folder as a script, so a
 // DIRECTORY.md there would appear as a broken script. Plugin-owned files and
-// folders are therefore left out of the directory files and never sorted.
+// folders are left out of the directory files and never sorted.
 
 const fs = require("fs");
 const path = require("path");
@@ -16,6 +21,12 @@ const DEFAULTS = {
 };
 
 const clean = (value) => (value || "").trim().replace(/^\/+|\/+$/g, "").normalize("NFC");
+
+function stagingFolders(directoryText) {
+  return [...directoryText.matchAll(/^\|\s*([^|[]+?)\s+\(staging\)\s*\|/gm)].map((match) =>
+    match[1].normalize("NFC")
+  );
+}
 
 function readExcalidraw(root) {
   const file = path.join(root, ".obsidian/plugins/obsidian-excalidraw-plugin/data.json");
@@ -64,4 +75,4 @@ function readExcalidraw(root) {
   return { folder, isOwned };
 }
 
-module.exports = { readExcalidraw };
+module.exports = { readExcalidraw, stagingFolders };

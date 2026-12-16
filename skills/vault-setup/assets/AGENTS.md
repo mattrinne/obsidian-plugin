@@ -1,13 +1,13 @@
 # {{VAULT_NAME}} instructions
 
-This repository is an Obsidian vault. Every folder has a `DIRECTORY.md` that describes the folder and its direct children. Navigate by these files, so that you open only the notes a request needs.
+This repository is an Obsidian vault. Every folder has a `DIRECTORY.md` that describes the folder and its direct children, except for staging folders, which are described below. Navigate by these files, so that you open only the notes a request needs.
 
 ## Looking up a note
 
 1. Read the root [DIRECTORY.md](DIRECTORY.md).
 2. Follow the link to the child folder whose description fits the request, and repeat in that folder's `DIRECTORY.md` until a file description fits.
 3. Open only the files that fit.
-4. If no description fits, search the vault by keyword. When the search finds the note, correct the description that failed to lead you there.
+4. If no description fits, check the file names in the staging folders, then search the vault by keyword. When the search finds the note outside a staging folder, correct the description that failed to lead you there.
 
 ## Adding a note
 
@@ -25,6 +25,18 @@ Update directory files in the same change as the files they describe:
 - Folder renamed, moved or deleted: update the parent's entry and any links into the folder.
 
 The change is complete when every direct child of each affected folder has exactly one entry and every link resolves.
+
+## Staging folders
+
+A staging folder, such as an inbox, holds files only until they are sorted. It has no `DIRECTORY.md`, and its files are not listed anywhere, because they are about to move. The parent folder lists it by name, marked as staging and without a link:
+
+```markdown
+| inbox (staging) | <What collects here.> |
+```
+
+The folder where the Excalidraw plugin saves new drawings, `Excalidraw` by default, is also a staging folder. The plugin keeps its own files there, such as scripts and templates, which stay where they are.
+
+To sort a staging folder, file each item by the steps in "Adding a note". Leave an item in place and ask the user when its destination is unclear.
 
 ## Directory file format
 

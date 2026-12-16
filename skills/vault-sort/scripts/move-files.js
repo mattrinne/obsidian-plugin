@@ -13,7 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const { posix } = path;
-const { readExcalidraw } = require("./excalidraw");
+const { readExcalidraw } = require("./special-folders");
 const { DIRECTORY, TABLE_ROW, listFiles, canHoldLinks, decode, encode, mapLinks } = require("./links");
 
 const [rootArg, planArg] = process.argv.slice(2);
@@ -150,7 +150,8 @@ for (const { from, to, description } of plan) {
   addEntry(posix.dirname(to), posix.basename(to), description);
 
   console.log(`moved ${from} to ${to}, links updated in ${updatedLinks} file(s)`);
-  const sameName = files.filter((file) => file !== to && posix.basename(file) === posix.basename(to));
+  const nameKey = (file) => posix.basename(file).normalize("NFC").toLowerCase();
+  const sameName = files.filter((file) => file !== to && nameKey(file) === nameKey(to));
   if (sameName.length) {
     console.log(`  same file name also at ${sameName.join("; ")}: check wikilinks that use the name alone`);
   }

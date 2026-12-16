@@ -11,6 +11,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { readExcalidraw } = require("./special-folders");
 
 const ASSETS = path.join(__dirname, "..", "assets");
 const IMPORT_LINE = "@AGENTS.md";
@@ -126,10 +127,27 @@ if (claudeText === IMPORT_LINE) {
   report(claudeStat ? "replaced" : "created", "CLAUDE.md", claudeIsLink ? "it was a link to AGENTS.md" : "");
 }
 
+// Staging folder for new Excalidraw drawings, under the name the plugin uses.
+// The .gitkeep file is there because git does not keep empty folders.
+
+const { folder: drawings } = readExcalidraw(root);
+const hasDrawingsFolder = drawings !== "" && !drawings.includes("/");
+if (!hasDrawingsFolder) {
+  report("skipped", "Excalidraw folder", `the plugin saves drawings in ${drawings || "the vault root"}`);
+} else if (fs.existsSync(inVault(drawings))) {
+  report("kept", `${drawings}/`, "list it as a staging folder");
+} else {
+  write(`${drawings}/.gitkeep`, "");
+  report("created", `${drawings}/`, "staging folder for new drawings");
+}
+
 // Root DIRECTORY.md
 
 if (read(inVault("DIRECTORY.md")) === null) {
-  write("DIRECTORY.md", template("DIRECTORY.md"));
+  const folders = hasDrawingsFolder
+    ? `| Folder | Description |\n| --- | --- |\n| ${drawings} (staging) | New drawings from the Excalidraw plugin, waiting to be sorted, and the plugin's own files. |`
+    : "None yet.";
+  write("DIRECTORY.md", template("DIRECTORY.md").replace("{{FOLDERS}}", () => folders));
   report("created", "DIRECTORY.md");
 } else {
   report("kept", "DIRECTORY.md", "bring it into the format described in AGENTS.md");
