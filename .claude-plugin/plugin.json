@@ -1,0 +1,9 @@
+{
+  "name": "obsidian-plugin",
+  "description": "Skills for setting up and working in Obsidian vaults with Claude.",
+  "author": {
+    "name": "Matt Rinne"
+  },
+  "repository": "https://github.com/mattrinne/obsidian-plugin",
+  "keywords": ["obsidian", "notes", "vault"]
+}

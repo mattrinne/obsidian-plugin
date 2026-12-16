@@ -1,0 +1,14 @@
+{
+  "name": "mattrinne",
+  "description": "Claude plugins by Matt Rinne.",
+  "owner": {
+    "name": "Matt Rinne"
+  },
+  "plugins": [
+    {
+      "name": "obsidian-plugin",
+      "source": "./",
+      "description": "Skills for setting up and working in Obsidian vaults with Claude."
+    }
+  ]
+}
