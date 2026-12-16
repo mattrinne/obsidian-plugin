@@ -1,5 +1,5 @@
 ---
-name: obsidian-vault-setup
+name: vault-setup
 description: Set up a repository as an Obsidian vault that Claude navigates through linked DIRECTORY.md files, with agent instructions in AGENTS.md and a hook that protects CLAUDE.md. Use when the user wants to set up, scaffold or initialize an Obsidian vault or notes repository, or add this directory structure to an existing one.
 ---
 

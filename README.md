@@ -6,7 +6,7 @@ A Claude plugin for setting up and working in Obsidian vaults.
 
 | Skill | Use |
 | --- | --- |
-| `obsidian-vault-setup` | Sets up a repository as an Obsidian vault that Claude navigates through linked `DIRECTORY.md` files. Needs Node.js. |
+| `vault-setup` | Sets up a repository as an Obsidian vault that Claude navigates through linked `DIRECTORY.md` files. Needs Node.js. |
 
 ## Installing the plugin
 
@@ -20,7 +20,7 @@ claude plugin marketplace add mattrinne/obsidian-plugin
 claude plugin install obsidian-plugin@mattrinne
 ```
 
-Start a new session, then ask Claude to set up an Obsidian vault or run `/obsidian-plugin:obsidian-vault-setup`.
+Start a new session, then ask Claude to set up an Obsidian vault or run `/obsidian-plugin:vault-setup`.
 
 To load a local checkout for one session without installing it, run `claude --plugin-dir <path to this repository>`.
 
