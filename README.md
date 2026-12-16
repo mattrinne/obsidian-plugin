@@ -7,6 +7,7 @@ A Claude plugin for setting up and working in Obsidian vaults.
 | Skill | Use |
 | --- | --- |
 | `vault-setup` | Sets up a repository as an Obsidian vault that Claude navigates through linked `DIRECTORY.md` files. Needs Node.js. |
+| `vault-sort` | Files notes, drawings and attachments from the inbox and the Excalidraw folder where the vault's `DIRECTORY.md` files say they belong, and updates links. Needs Node.js. |
 
 ## Installing the plugin
 
